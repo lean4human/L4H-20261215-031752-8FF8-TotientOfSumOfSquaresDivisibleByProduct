@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 使 0<m 为假，因而目标在该输入不要求见证。m=1 是最小的有效输入。m=1242 与 m=1243 均由同一个全称量词覆盖，注 4.12 的核验截至 m=1242。",
+      "clause": "positive-input",
+      "conclusion": "对于每个满足 0<m 的 m，都须存在 n>0 使 ϕ(m²+n²) 是 mn 的倍数。要否证这一全称命题，必须给出一个正整数 m，并证明对该固定 m 的每个正整数 n 都有 mn ∤ ϕ(m²+n²)。",
+      "definitions": "从自然数嵌入整数后，满足 0 < m 的自然数恰好对应所有正整数。每个正整数都有唯一的自然数表示，而且自然数到整数的嵌入保留零点和严格序。因而 ∀ m : ℕ, 0 < m → P(m) 与对所有正整数 m 断言 P(m) 等价。",
+      "dependencies": "这一条使用自然数类型 ℕ 及其严格序 0<m 表示正整数输入域，用蕴涵把见证要求施于该域。存在见证的后件接续正整数见证和乘积整除两条，输入域本身由 ℕ 及严格序确定。",
+      "hypotheses": "对任意输入 m，开始选择见证的唯一输入前提是 0 < m。这个前提同时允许 m=1、合数 m=4 和大于 1242 的 m，选择 n 时再要求 0<n 与整除条件同时成立。",
+      "nonvacuity": "输入 m=1 满足 0<1，取 n=1 则 m²+n²=2。模 2 只有剩余类 1 可逆，所以 ϕ(2)=1，且 1×1=1 整除 1。此例实际满足正性前提与完整存在结论。",
+      "quantifiers": "原文先任取正整数 m，再要求存在正整数 n 使 mn ∣ ϕ(m²+n²)。Lean 先对所有 m : ℕ 量化，再以 0 < m 为蕴涵的前件，并把 ∃ n 放在后件内。因此 n 可以依赖 m，而全称量词覆盖每一个允许的 m。",
+      "scope_and_credit": "任取正整数 m 的范围来自孙智伟于 2014 年 9 月 30 日提出的猜想 4.12。冻结 README 第 13 行及 Target 第 4 行给出该输入域。孙智伟在同页注 4.12 报告 m=1 至 1242 的逐项核验，全称断言继续覆盖此区间以外的每个正整数。 冻结稿逐字引文为「Let $m$ be any positive integer.」，Lean 对应片段为「∀ m : ℕ, 0 < m →」。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 即使代入平方和也不能满足合取左项。n=1 是最小候选，是否合格取决于 m，例如 m=3 时 3×1=3，而 ϕ(10)=4，故 n=1 不能作为 m=3 的见证。",
+      "clause": "positive-witness",
+      "conclusion": "结论要求至少存在一个正整数 n 同时满足两项条件。对任一固定的 m，找到一个这样的 n 即满足存在要求。n 的最小性与唯一性都不是构成这一存在结论的条件。",
+      "definitions": "原文 n∈ℤ⁺ 对应 Lean 的 n : ℕ 和合取左项 0<n。对固定的正整数 m，将一个正整数见证编码为自然数后，正性与右项整除式同属一个合取。从 Lean 见证取回正整数时，合取左项给出其正性，右项给出该同一个数的整除性质。",
+      "dependencies": "这一条使用自然数上的存在量词、严格序与合取。合取消去可以从一个见证分别得到 0<n 和同一 n 的乘积整除式，合取引入则把该候选的这两项事实合成存在量词要求的性质。",
+      "hypotheses": "选择见证时已经固定正整数 m，候选 n 的取值域为全体正整数，成为见证还须满足右项整除式。n=m 及 gcd(m,n)>1 都可进入检验，例如 m=n=2 时 4 ∣ ϕ(8)=4。",
+      "nonvacuity": "取 m=3、n=18，得到 3²+18²=333=9×37。由于 9 与 37 互素，ϕ(333)=ϕ(9)ϕ(37)=6×36=216=4×(3×18)，故 n=18 是这个输入的正整数见证。",
+      "quantifiers": "对每个已固定且满足 0<m 的 m，原文的 “for some” 要求至少一个正整数 n。Lean 的 ∃ n 位于 ∀ m 的作用域内，0<n 和 mn ∣ ϕ(m²+n²) 都使用同一次绑定的 n。",
+      "scope_and_credit": "存在正整数 n 的要求出自孙智伟的猜想 4.12，对应冻结 README 第 5 行及 Target 第 5 行。注 4.12 在 (mq)²+1 为素数且 q>0 时给出 n=m²q 的充分构造，并报告 m=1093 的最小见证。原猜想对每个输入只要求一个合格见证。 冻结稿逐字引文为「there is a positive integer $n$ such that」，Lean 对应片段为「∃ n : ℕ, 0 < n ∧」。 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许域内的最小参数是 2，仅在 m=n=1 时取得，此时 ϕ(2)=1。因为任一输入增至 2 就至少贡献平方 4，两数均正时永远取不到参数 0 或 1。",
+      "clause": "totient-of-square-sum",
+      "conclusion": "对同一对 m,n，Lean 先分别计算 m ^ 2 与 n ^ 2，再将二者的和作为 Nat.totient 的唯一参数，其值就是原文置于整除号右侧的 ϕ(m²+n²)。例如 m=2、n=4 时参数是 4+16=20，函数值为 8。",
+      "definitions": "对任意正整数 s，ϕ(s) 等于满足 0≤a<s 且 gcd(a,s)=1 的整数 a 的个数。该区间给出模 s 各剩余类的唯一代表，贝祖恒等式把与 s 互素和在模 s 意义下可逆联系起来。Nat.totient s 计的正是这些代表，因此在正参数上给出同一个欧拉函数值。",
+      "dependencies": "该子式依赖自然数的幂和加法来构造正参数，依赖 Mathlib 的 Nat.totient 对该参数计算欧拉函数。模 s 的可逆类刻画来自欧拉函数的数学定义，乘积整除是对计算所得函数值施加的外层关系。",
+      "hypotheses": "m 与 n 的正性给出 m≥1、n≥1，故 s=m²+n²≥2，且自然数平方与加法嵌入整数后分别等于相应的整数运算。s 可以是合数，例如 m=n=2 得到 s=8，欧拉函数照常取值。",
+      "nonvacuity": "在 m=n=2 时，自变量为合数 8，模 8 的可逆代表恰为 1、3、5、7，因此 Nat.totient 8 与 ϕ(8) 同为 4。该值同时满足原题的 2×2 ∣ 4。",
+      "quantifiers": "固定全称量化的正整数 m 和存在量词下正在检验的正整数 n 后，平方和 s=m²+n² 及其欧拉函数值 ϕ(s) 由这同一对数确定。每换一个候选 n，就用该候选重新计算 s 和 ϕ(s)。",
+      "scope_and_credit": "冻结 README 第 5、13 行及 Target 第 5 行保留孙智伟原文的欧拉函数及其参数。论文第 3 页定理 1.4 指明 ϕ 是 Euler’s totient function，第 17 页猜想 4.12 指定其参数为 m²+n²。 冻结稿逐字引文为「\\varphi(m^2+n^2)」，Lean 对应片段为「Nat.totient (m ^ 2 + n ^ 2)」。 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 时除数达到最小值 1，且 ϕ(2)=1，倍数为 1。零除数被 m>0 和 n>0 排除。若 m=n=3，则 ϕ(18)=6，虽然 3 ∣ 6，但 9 ∤ 6，所以对两个因子分别检查整除仍不足以通过乘积整除检验。",
+      "clause": "product-divisibility",
+      "conclusion": "所要求的是被除数 ϕ(m²+n²) 为除数 mn 的整数倍。每个正整数 m 至少需要一个正整数 n 通过该检验。m=2、n=1 时 2 ∣ ϕ(5)=4，而 4 ∤ 2，具体显示两端的方向。",
+      "definitions": "令 a=m×n、b=ϕ(m²+n²)。Lean 中 a ∣ b 等价于存在自然数 k 使 b=a×k。由于 a>0 且 b≥1，整数整除中的乘数 k 也必为正整数，故整数与自然数的整除在这两个数上等价，并且同等于 b 除以 a 的余数为零。",
+      "dependencies": "此项使用自然数乘法与整除关系，并从平方和子式取得 Mathlib 的 Nat.totient 值作为被除数。正性确保除数为正，从而零余数与倍数等式等价。素性只用于孙智伟在注 4.12 给出的充分条件。",
+      "hypotheses": "m>0 与 n>0 保证除数 a=mn≥1，且 s=m²+n²≥2，模 s 的类 1 可逆，故被除数 b≥1。n 的正性和整除性是存在结论中的两项检验，因而合数或有公因数的候选仍按同一整除式检验。",
+      "nonvacuity": "固定 m=3，n=1 时模 10 的可逆代表为 1、3、7、9，故 ϕ(10)=4=3×1+1，除以 mn 的余数为 1。改取 n=18 时，333=9×37 给出 ϕ(333)=6×36=216=54×4。这两个正整数候选分别使整除式失败和成立。",
+      "quantifiers": "对任意正整数 m，存在量词选出的同一个正整数 n 必须满足 0<n 与 mn ∣ ϕ(m²+n²)。对该对 m,n 展开整除才引入一个乘数 k，使 ϕ(m²+n²)=(mn)k，乘数可以随这一对数而变。",
+      "scope_and_credit": "冻结 README 第 5 行和 Target 第 5 行中的整除方向来自孙智伟的猜想 4.12。注 4.12 在 (mq)²+1 为素数时证明可取 n=m²q，相关数据由该注引向孙智伟的 OEIS A248058。带素性前提的推导证明的是这一类输入的存在结论。 冻结稿逐字引文为「$mn \\mid \\varphi(m^2+n^2)$」，Lean 对应片段为「m * n ∣ Nat.totient (m ^ 2 + n ^ 2)」。 https://arxiv.org/pdf/1309.1679v9#page=17 https://oeis.org/A248058",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e77cda5f06186e07a65b47ae0140d6405d057316bf26b4ee2813682f2a0065bc",
+  "repository": "lean4human/L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct",
+  "reviewer_operation": "site-review-P-_w2Gl12lYd1vCbhJ-iKV5JGQxCNKl0xbAm11NHQvE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定论文共 19 页。PDF 首页载作者 Zhi-Wei Sun、题名、arXiv:1309.1679v9、2020 年 3 月 2 日及期刊 Nanjing University Journal of Mathematical Biquarterly 第 36 卷第 2 期（2019 年）134–155 页。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录 identity.json 的 paperSha256 一致。猜想编号、原题日期、页码、原句及注释范围均与 source-item.json 相符。第 17 页定位到固定 arXiv 版页眉和 PDF 页序。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=17\n\n管理登记的永久题号为 L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct，修订及发布修订均为 1。admin-current.json 等于 registered-context.json 的 body。review-entry.original.json 的坐标字段与 review-context.json 和 coordinates.json 一致，待审状态为 awaiting_review。仓库链接把 README 与 Target 固定在同一源提交 981fc746020c0ee794eeff48bdbe6b2308fe2182。管理端英文标题、题面、出处、定义与冻结 README 第 1、5、9、13 行逐字一致。管理端双语题面的公式逐字相同，英文和中文的假设均指定 m 为任意正整数且 ϕ 是欧拉函数。Target.lean 与保存的 leanStatement 的 UTF-8 字节完全相同，含末尾换行。重算 SHA-256 为 6191ab3416b85a2002328a3884e6c3d82397c1726b177248be74204c3aeab737，与待审登记一致。 https://github.com/lean4human/L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct/blob/981fc746020c0ee794eeff48bdbe6b2308fe2182/README.md https://github.com/lean4human/L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct/blob/981fc746020c0ee794eeff48bdbe6b2308fe2182/lean/targets/proposition/Target.lean\n\n给定纸面的任一正整数 m，将它取为唯一对应的正自然数，纸面见证 n 同样给出正自然数。平方与乘积在转写中保值，正参数的 Nat.totient 与 ϕ 按互素剩余类计数一致，故纸面的整除倍数给出 Lean 的整除见证。反过来，对任一正整数 m 应用 Lean 的全称断言，取得满足 0<n 的自然数见证和自然数整除倍数，将它们读为整数便得到纸面结论。因此所登记的闭命题与猜想 4.12 双向蕴涵。它的否定等价于存在一个正整数 m，使每个正整数 n 都有 mn ∤ ϕ(m²+n²)。第 18 页相邻的猜想 4.13 另问 ϕ(m+n) ∣ n，并另给 n 的上界条件。 https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18\n\n注 4.12 的充分条件可按原文等式核对。给定 m,q>0，令 p=(mq)²+1 为素数并取 n=m²q。于是 m²+n²=m²p，且 p≡1 (mod m²)，所以 gcd(m²,p)=1。欧拉函数的乘法性及 ϕ(p)=p−1 给出 ϕ(m²+n²)=ϕ(m²)m²q²。每个模 m 的可逆类在模 m² 中恰有 m 个可逆提升，因为与 m 互素等价于与 m² 互素，故 ϕ(m²)=mϕ(m)，上式等于 (mn)qϕ(m)，得到该见证所需的整除。对原文的有限例，m=1093、n=57343152 时计算得 m²+n²=3288237082489753=1093²×2752471297，以及 ϕ(m²+n²)=3285228630168576=52416×1093×57343152。核对了该等式与整除性，最小性沿用孙智伟在注 4.12 中的报告。 https://arxiv.org/pdf/1309.1679v9#page=17\n\n实际保存三条引文，管理预览保留相同的引文定位与角色。第一条以 original-conjecture 登记第 4 节猜想 4.12，提出者为 Sun，提出年 2014 对应题旁日期，来源年 2020 对应引用的 arXiv v9。第二条引用同页注 4.12，准确描述有限核验和有书面推导的素性充分条件。论文原文报告覆盖 m=1 至 1242，并报告 m=1093 的最小见证 n=57,343,152，列出了该例的欧拉函数值及乘积因子分解。第三条是注 4.12 和第 18 页参考文献 [10] 所引的 OEIS A248058。后两条均未设置解答角色。所给材料支持原题及部分结果的署名，保存的 open-question 登记与 Number theory／数论、Research paper／研究论文、Conjecture／猜想分类相符。 https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18 https://oeis.org/A248058\n\n查重回执中，猜想编号、完整题名、A248058、arXiv 编号和论文标题五项查询均返回 HTTP 200、空候选和空分页标记。结论限于这五项回执。固定目录的 identity.json 指向同论文的另一条循环排列登记，本审查以共享 PDF 核对 4.12。",
+  "source_digest": "546df8ff38ced467fb4d6fae6a5f79487802c561b87e75a6dd676b5f12cec9ac",
+  "target_id": "proposition"
+}
