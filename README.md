@@ -1,3 +1,19 @@
+# Sun’s Conjecture 4.12 on divisibility of the totient of a sum of two squares
+
+## Original statement
+
+Prove or disprove that for every such $m$ there is a positive integer $n$ such that $mn \mid \varphi(m^2+n^2)$.
+
+## Source or original work
+
+Zhi-Wei Sun, “Some new problems in additive combinatorics,” arXiv:1309.1679v9, 2 March 2020. The PDF lists Nanjing University Journal of Mathematical Biquarterly, vol. 36 (2019), no. 2, pp. 134–155. Section 4, p. 17, Conjecture 4.12, dated 30 September 2014.
+
+## Definitions and assumptions
+
+Let $m$ be any positive integer. Write $\varphi$ for Euler’s totient function.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
