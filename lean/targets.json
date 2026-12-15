@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6191ab3416b85a2002328a3884e6c3d82397c1726b177248be74204c3aeab737",
+      "source": {
+        "revision": "981fc746020c0ee794eeff48bdbe6b2308fe2182",
+        "path": "README.md",
+        "sha256": "546df8ff38ced467fb4d6fae6a5f79487802c561b87e75a6dd676b5f12cec9ac",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Some new problems in additive combinatorics, arXiv:1309.1679v9, Section 4, p. 17, Conjecture 4.12, dated 30 September 2014",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture. In Remark 4.12 he reported verification for the first 1,242 positive integers and proved a sufficient condition involving a prime one greater than a square."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every such $m$ there is a positive integer $n$ such that $mn \\mid \\varphi(m^2+n^2)$.",
+          "title": "Sun’s Conjecture 4.12 on divisibility of the totient of a sum of two squares",
+          "value": "The formal statement specifies the divisibility required of the totient by the product and requires a positive witness for every positive input. A proof settles the conjecture, and a disproof refutes its universal assertion."
+        },
+        "zh": {
+          "statement": "证明或否证：对每个这样的 $m$，都存在正整数 $n$，使得 $mn \\mid \\varphi(m^2+n^2)$。",
+          "title": "孙智伟猜想 4.12：两数乘积整除平方和的欧拉函数值",
+          "value": "形式化目标明确了平方和的欧拉函数值须被两数乘积整除，并对每个正整数输入要求一个正整数见证。证明或否证都直接回答原猜想。"
+        }
+      }
+    }
+  }
 }
