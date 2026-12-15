@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6191ab3416b85a2002328a3884e6c3d82397c1726b177248be74204c3aeab737",
-      "source": {
-        "revision": "981fc746020c0ee794eeff48bdbe6b2308fe2182",
-        "path": "README.md",
-        "sha256": "546df8ff38ced467fb4d6fae6a5f79487802c561b87e75a6dd676b5f12cec9ac",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Some new problems in additive combinatorics, arXiv:1309.1679v9, Section 4, p. 17, Conjecture 4.12, dated 30 September 2014",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture. In Remark 4.12 he reported verification for the first 1,242 positive integers and proved a sufficient condition involving a prime one greater than a square."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every such $m$ there is a positive integer $n$ such that $mn \\mid \\varphi(m^2+n^2)$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟猜想 4.12：两数乘积整除平方和的欧拉函数值",
           "value": "形式化目标明确了平方和的欧拉函数值须被两数乘积整除，并对每个正整数输入要求一个正整数见证。证明或否证都直接回答原猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=1 纳入全称量词，n=1 可作为正整数见证。m=0 与 n=0 均由正性排除。m=n 可以取到。表达式含平方指数 2。命题仅涉及两个整数，循环闭合边不适用。",
+        "correspondence": {
+          "conclusion": "每个正整数 m 都有一个可随 m 选择的正整数 n，使得 mn 整除 ϕ(m²+n²)。",
+          "correspondence": "冻结 README 第 5 行给出存在量词和整除式，第 13 行给出 m 的正性及欧拉函数。管理内容的英文与这两行逐字一致，中文以相同的 LaTeX 公式保留正性、量词顺序和整除方向。Target 第 4–5 行依次给出 m 的全称量词、m 的正性前提、n 的存在量词、n 的正性与整除结论。 https://github.com/lean4human/L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct/blob/981fc746020c0ee794eeff48bdbe6b2308fe2182/README.md#L5 https://github.com/lean4human/L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct/blob/981fc746020c0ee794eeff48bdbe6b2308fe2182/README.md#L13 https://github.com/lean4human/L4H-20261215-031752-8FF8-TotientOfSumOfSquaresDivisibleByProduct/blob/981fc746020c0ee794eeff48bdbe6b2308fe2182/lean/targets/proposition/Target.lean#L4-L5",
+          "definitions": "论文第 3 页在定理 1.4 中指定 ϕ 为 Euler’s totient function。此处 ϕ(k) 是模 k 的可逆剩余类数，对正整数等于 Nat.totient k。Z⁺ 表示正整数。mn 是乘积，指数 2 分别施于 m、n，欧拉函数作用于两个平方之和。 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=17",
+          "hypotheses": "输入 m 的唯一条件是正整数。见证 n 也是正整数。Lean 以自然数及严格正性表示这两个定义域。 两数可以相等，也可以有公因数。",
+          "reviewer": "site-review-P-_w2Gl12lYd1vCbhJ-iKV5JGQxCNKl0xbAm11NHQvE",
+          "scope": "验收猜想 4.12 的全称命题。注 4.12 记录 m 从 1 至 1242 的核验和 m=1093 的例子，并证明当存在正整数 q 使 (mq)²+1 为素数时，可取 n=m²q。原猜想的范围涵盖所有正整数 m，素性条件只属于注中的构造。 https://arxiv.org/pdf/1309.1679v9#page=17",
+          "source_statement": "孙智伟《Some new problems in additive combinatorics》arXiv:1309.1679v9，第 4 节，PDF 及页眉第 17 页，猜想 4.12，原题标注 2014 年 9 月 30 日。将排版换行合并并用 LaTeX 转写数学符号后，原句为 “Let $m$ be any positive integer. Then $mn$ divides $\\varphi(m^2+n^2)$ for some $n\\in\\mathbb Z^+$.” 与 source-item.json 的 quotation 一致。 https://arxiv.org/pdf/1309.1679v9#page=17"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数的严格序、乘法、幂、加法、整除关系与 Nat.totient。见证的正性和整除条件通过合取施于同一个 n。",
+        "domains": "m 与 n 遍历正整数。Lean 中两者类型均为 ℕ，分别以 0 < m 和 0 < n 限定。乘法、加法、幂、整除和欧拉函数值均按自然数解释。",
+        "evidence": {
+          "audit_sha256": "0c14754bb2eaa3314e145a99caf1bde3691d6b80ed68292df5a462fc5d60aaf4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e77cda5f06186e07a65b47ae0140d6405d057316bf26b4ee2813682f2a0065bc"
+        },
+        "nonvacuity": "输入域包含 m=1。此时取 n=1，ϕ(2)=1，乘积 1 整除 1。对一般 m，则仍须找到满足条件的 n。",
+        "preparer": "site-publication-981fc746020c0ee794eeff48bdbe6b2308fe2182",
+        "reviewer": "site-review-P-_w2Gl12lYd1vCbhJ-iKV5JGQxCNKl0xbAm11NHQvE",
+        "source_sha256": "546df8ff38ced467fb4d6fae6a5f79487802c561b87e75a6dd676b5f12cec9ac",
+        "target_digest": "6191ab3416b85a2002328a3884e6c3d82397c1726b177248be74204c3aeab737"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Some new problems in additive combinatorics, arXiv:1309.1679v9, Section 4, p. 17, Conjecture 4.12, dated 30 September 2014",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture. In Remark 4.12 he reported verification for the first 1,242 positive integers and proved a sufficient condition involving a prime one greater than a square.",
+        "revision": "981fc746020c0ee794eeff48bdbe6b2308fe2182",
+        "sha256": "546df8ff38ced467fb4d6fae6a5f79487802c561b87e75a6dd676b5f12cec9ac"
+      },
+      "state": "ready",
+      "target_digest": "6191ab3416b85a2002328a3884e6c3d82397c1726b177248be74204c3aeab737"
     }
   }
 }
